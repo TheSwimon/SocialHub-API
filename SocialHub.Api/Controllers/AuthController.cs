@@ -27,10 +27,14 @@ namespace SocialHub.Api.Controllers
         public async Task<ActionResult<RegisterResponseDto>> Register(RegisterRequestDto request)
         {
 
+            var email = request.Email.Trim();
+            var username = request.Username.Trim();
+            
+
             var newUser = new ApplicationUser
             {
-                Email = request.Email,
-                UserName = request.Username
+                Email = email,
+                UserName = username
             };
 
             var result = await userManager.CreateAsync(newUser, request.Password);
